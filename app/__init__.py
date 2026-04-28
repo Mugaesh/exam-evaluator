@@ -1,0 +1,3 @@
+"""
+Main FastAPI application setup.
+"""

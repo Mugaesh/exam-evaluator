@@ -1,0 +1,266 @@
+/* Split-pane App Layout */
+.app-layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  flex-shrink: 0;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary {
+  padding: 8px 16px;
+  font-weight: 500;
+}
+
+/* Split Pane Main */
+.split-pane {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  flex: 1;
+  min-height: 0; /* Important for scrollable children */
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px 16px 0 0;
+}
+
+.panel-header h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Left Panel */
+.problem-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.problem-content {
+  padding: 2rem;
+  overflow-y: auto;
+  flex: 1;
+  line-height: 1.6;
+}
+
+.problem-content h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-weight: 600;
+}
+
+.tag.easy { color: #10b981; background: rgba(16, 185, 129, 0.1); }
+.tag.topic { color: #6366f1; background: rgba(99, 102, 241, 0.1); }
+
+.problem-content h4 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+}
+
+.example-box {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-family: 'Consolas', monospace;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+}
+
+/* Right Panel (Workspace) */
+.workspace-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+}
+
+.editor-container {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.full-height {
+  flex: 1;
+  border-radius: 0 0 16px 16px;
+  border: none;
+  background: rgba(0, 0, 0, 0.6);
+  margin: 0;
+}
+
+/* Console Container */
+.console-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+
+.console-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px 16px 0 0;
+  padding: 0 8px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  position: relative;
+}
+
+.tab:hover {
+  color: var(--text-main);
+}
+
+.tab.active {
+  color: var(--text-main);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-color);
+}
+
+.console-content {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 0 0 16px 16px;
+}
+
+.input-textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  font-family: 'Consolas', monospace;
+  resize: none;
+  outline: none;
+}
+
+.output-display pre {
+  font-family: 'Consolas', monospace;
+  white-space: pre-wrap;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+/* Evaluation Score Summary */
+.score-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.score-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.score-badge {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.score-badge span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.score-badge strong {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+
+.feedback-block {
+  background: rgba(99, 102, 241, 0.1);
+  border-left: 4px solid var(--accent-color);
+  padding: 1rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
